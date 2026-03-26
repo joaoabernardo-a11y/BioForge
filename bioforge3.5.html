@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioForge | Engenharia de Precisão</title>
+    <style>
+        :root {
+            --primary: #002e5b; 
+            --accent: #00d5ff;  
+            --dark: #0a0a0a;
+            --light: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        /* --- Estilos Gerais --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header Responsivo --- */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap; /* Permite quebrar linha no mobile */
+        }
+
+        .logo { font-weight: bold; font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--accent); }
+
+        nav { display: flex; flex-wrap: wrap; justify-content: center; }
+        nav a { color: white; text-decoration: none; margin: 5px 10px; font-weight: 500; transition: 0.3s; font-size: 0.9rem; }
+        nav a:hover { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://image2url.com/r2/default/images/1773928351288-6a46cc12-d239-425b-98ce-2be6d8549c3c.png') center/cover;
+            height: 60vh; /* Ajustado para não ficar gigante em telas verticais */
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        section { padding: 60px 5%; } /* Margens menores para mobile */
+        h2.section-title { text-align: center; margin-bottom: 40px; color: var(--primary); font-size: 1.8rem; position: relative; }
+        h2.section-title::after { content: ''; width: 50px; height: 3px; background: var(--accent); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* --- Quem Somos --- */
+        .about { background: var(--white); text-align: center; }
+        .about p { max-width: 800px; margin: 20px auto; font-size: 1.05rem; padding: 0 10px; }
+
+        /* --- Projetos Grid --- */
+        .projects { background: #ececec; }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-link { text-decoration: none; color: inherit; display: block; }
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 100%;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-content h3 { color: var(--primary); margin: 10px 0; font-size: 1.2rem; }
+        .badge { background: #e1faff; color: #007086; padding: 4px 8px; font-size: 0.75rem; border-radius: 4px; font-weight: bold; }
+        .info-hint { display: block; margin-top: 15px; font-size: 0.8rem; color: var(--accent); font-weight: bold; }
+
+        /* --- Galeria --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .gallery-item { height: 200px; border-radius: 8px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Parcerias --- */
+        .partner-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .partner-box { 
+            background: var(--white); 
+            padding: 20px; 
+            border-radius: 10px; 
+            text-align: center; 
+            flex: 1; 
+            min-width: 280px; 
+            max-width: 400px;
+            border-top: 5px solid var(--accent);
+        }
+        .logo-placeholder { width: 100px; height: 100px; background: #f9f9f9; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-placeholder img { max-width: 70%; }
+
+        /* --- Contato Responsivo --- */
+        .contact-wrapper { 
+            display: flex; 
+            flex-direction: column; /* Padrão mobile: um embaixo do outro */
+            gap: 40px; 
+        }
+        .contact-info { text-align: center; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 30px 5%; font-size: 0.9rem; }
+
+        /* --- MEDIA QUERIES (A MÁGICA DO PC) --- */
+        @media (min-width: 768px) {
+            header { padding: 1rem 10%; }
+            nav a { margin-left: 20px; font-size: 1rem; }
+            .hero { height: 80vh; }
+            section { padding: 80px 10%; }
+            h2.section-title { font-size: 2.2rem; }
+            .contact-wrapper { flex-direction: row; } /* No PC: Lado a lado */
+            .contact-info { flex: 1; text-align: left; }
+            .contact-form { flex: 1; }
+            .btn-submit { width: auto; padding: 12px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BIO<span>FORGE</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#sobre">Quem Somos</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#parcerias">Parcerias</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home"></section>
+
+    <section class="about" id="sobre">
+        <h2 class="section-title">Quem Somos</h2>
+        <p>Somos uma empresa de tecnologia médica que une a engenharia de precisão à inteligência artificial para democratizar a ortopedia avançada.</p>
+    </section>
+
+    <section class="projects" id="projetos">
+        <h2 class="section-title">Nossas Soluções</h2>
+        <div class="project-grid">
+            <a href="#contato" class="project-link" onclick="fillSubject('Orto-90')">
+                <div class="card">
+                    <img src="https://image2url.com/r2/default/images/1773928275949-110229e7-4c36-41cb-a4a3-afb4d302c2f1.png" alt="Orto-90">
+                    <div class="card-content">
+                        <span class="badge">PROJETO PRINCIPAL</span>
+                        <h3>Orto-90</h3>
+                        <p>Cirurgia robótica de manufatura imediata com 90% de autonomia e erro mecânico zero.</p>
+                        <span class="info-hint">SAIBA MAIS →</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#contato" class="project-link" onclick="fillSubject('PharmaFlow')">
+                <div class="card">
+                    <img src="https://image2url.com/r2/default/images/1773928238754-55bbc4fa-53c1-42cb-844e-110c5b2d9c78.png" alt="PharmaFlow">
+                    <div class="card-content">
+                        <span class="badge">AUTOMAÇÃO</span>
+                        <h3>PharmaFlow</h3>
+                        <p>Linha de produção inteligente para manipulação nanométrica de medicamentos.</p>
+                        <span class="info-hint">SAIBA MAIS →</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#contato" class="project-link" onclick="fillSubject('ScanGuard')">
+                <div class="card">
+                    <img src="https://image2url.com/r2/default/images/1773928077511-eca7f300-9516-426c-a1bb-47cf13735623.png" alt="ScanGuard">
+                    <div class="card-content">
+                        <span class="badge">DIAGNÓSTICO</span>
+                        <h3>ScanGuard</h3>
+                        <p>Check-up automatizado via LiDAR e Gêmeo Digital em 5 minutos.</p>
+                        <span class="info-hint">SAIBA MAIS →</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+        <h2 class="section-title">Galeria</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://cdn.phototourl.com/uploads/2026-03-19-b535d170-490e-4b1a-a323-22f2ed2bc3ce.png" alt="G1"></div>
+            <div class="gallery-item"><img src="https://cdn.phototourl.com/uploads/2026-03-19-feb34960-806c-4f09-a3f5-5140d525a4a4.png" alt="G2"></div>
+            <div class="gallery-item"><img src="https://cdn.phototourl.com/uploads/2026-03-19-1fad5225-9508-48ba-8c36-93b41bfb3acd.png" alt="G3"></div>
+        </div>
+    </section>
+
+    <section class="partners" id="parcerias">
+        <h2 class="section-title">Parcerias</h2>
+        <div class="partner-container">
+            <div class="partner-box">
+                <div class="logo-placeholder"><img src="https://cdn.phototourl.com/uploads/2026-03-19-38b99c8b-5226-4d25-9189-22347b64edc4.png" alt="ZEN"></div>
+                <h3>ZEN S.A.</h3>
+                <p>Componentes de precisão industrial e herança mecânica.</p>
+            </div>
+            <div class="partner-box">
+                <div class="logo-placeholder"><img src="https://cdn.phototourl.com/uploads/2026-03-19-c45a3042-2e50-426e-8765-5d1072a0e53d.png" alt="SENAI"></div>
+                <h3>SENAI</h3>
+                <p>Aliança estratégica e suporte técnico especializado.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contato">
+        <h2 class="section-title">Contato</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Fale com a BioForge</h3>
+                <p><strong>E-mail:</strong> bioforgetec@gmail.com</p>
+                <p><strong>WhatsApp:</strong> (47) 99177-0786</p>
+                <p>Avenida Primeiro de Maio, nº 670, Brusque-SC</p>
+            </div>
+            <div class="contact-form">
+                <form id="form-contato">
+                    <input type="hidden" name="access_key" value="a84c8883-0ef1-4681-9dfc-b5be69b23142">
+                    <input type="text" name="name" placeholder="Seu Nome" required>
+                    <input type="email" name="email" placeholder="Seu E-mail" required>
+                    <textarea id="mensagem-contato" name="message" rows="5" placeholder="Sua Mensagem" required></textarea>
+                    <button type="submit" class="btn-submit">Enviar Mensagem</button>
+                    <div id="result-message" style="margin-top:10px; font-weight:bold;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BioForge Tecnologia Médica. Brusque, Brasil.</p>
+    </footer>
+
+    <script>
+        function fillSubject(projectName) {
+            const textarea = document.getElementById('mensagem-contato');
+            textarea.value = "Olá, gostaria de receber mais informações detalhadas sobre o projeto: " + projectName + ".";
+        }
+
+        const form = document.getElementById('form-contato');
+        const result = document.getElementById('result-message');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            result.innerHTML = "Enviando...";
+            result.style.color = "var(--primary)";
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: json
+            })
+            .then(async (response) => {
+                if (response.status == 200) {
+                    result.innerHTML = "Mensagem enviada com sucesso!";
+                    result.style.color = "green";
+                    form.reset();
+                } else {
+                    result.innerHTML = "Erro ao enviar.";
+                    result.style.color = "red";
+                }
+            })
+            .catch(() => {
+                result.innerHTML = "Erro de conexão.";
+                result.style.color = "red";
+            });
+        });
+    </script>
+</body>
+</html>
